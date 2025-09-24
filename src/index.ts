@@ -3,10 +3,7 @@ import { mattermostActions } from './actions';
 import type { Plugin } from '@elizaos/core';
 import { elizaLogger } from '@elizaos/core';
 
-elizaLogger.debug('Plugin index.ts loading', {
-    serviceAvailable: !!MattermostService,
-    actionsCount: mattermostActions.length
-});
+elizaLogger.debug(`Plugin index.ts loading - Service: ${!!MattermostService}, Actions: ${mattermostActions.length}`);
 
 // The good stuff
 const mattermostPlugin: Plugin = {
@@ -18,12 +15,7 @@ const mattermostPlugin: Plugin = {
   evaluators: [], // Evaluators can be added later
 };
 
-elizaLogger.info('Mattermost plugin configured', {
-    name: mattermostPlugin.name,
-    servicesCount: mattermostPlugin.services.length,
-    actionsCount: mattermostPlugin.actions.length,
-    actionNames: mattermostPlugin.actions.map(action => action.name)
-});
+elizaLogger.info(`Mattermost plugin configured - ${mattermostPlugin.name}: ${mattermostPlugin.services.length} services, ${mattermostPlugin.actions.length} actions`);
 
 // Export the plugin object directly
 export default mattermostPlugin; 
